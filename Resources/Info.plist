@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+    "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleExecutable</key>
+    <string>SafariRedirect</string>
+
+    <key>CFBundleIdentifier</key>
+    <string>local.safari-redirect</string>
+
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+
+    <key>CFBundleName</key>
+    <string>SafariRedirect</string>
+
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+
+    <key>CFBundleShortVersionString</key>
+    <string>1.0</string>
+
+    <key>CFBundleVersion</key>
+    <string>1</string>
+
+    <key>LSMinimumSystemVersion</key>
+    <string>13.0</string>
+
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
+
+    <!-- No LSUIElement here — background behavior is set via setActivationPolicy(.accessory)
+         at runtime. LSUIElement=true would exclude the app from the default browser list. -->
+
+    <!-- Declare HTML viewer capability — required to appear in
+         System Settings → Desktop & Dock → Default web browser -->
+    <key>CFBundleDocumentTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleTypeRole</key>
+            <string>Viewer</string>
+            <key>LSItemContentTypes</key>
+            <array>
+                <string>public.html</string>
+                <string>public.xhtml</string>
+            </array>
+        </dict>
+    </array>
+
+    <!-- Register as a capable default-browser handler for http and https -->
+    <key>CFBundleURLTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleURLSchemes</key>
+            <array>
+                <string>http</string>
+                <string>https</string>
+            </array>
+            <key>LSHandlerRank</key>
+            <string>Default</string>
+        </dict>
+    </array>
+
+    <!-- macOS 10.14+ TCC prompt shown when Safari Apple Events are first used -->
+    <key>NSAppleEventsUsageDescription</key>
+    <string>SafariRedirect needs to control Safari to open links on Desktop 1.</string>
+</dict>
+</plist>
