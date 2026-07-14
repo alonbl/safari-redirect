@@ -56,6 +56,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 NSWorkspace.shared.open(url)
             }
         }
+        // Hide immediately so the app never lingers as frontmost and
+        // does not interfere with cmd+tab focus after the redirect.
+        NSApp.hide(nil)
     }
 }
 

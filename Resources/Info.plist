@@ -30,8 +30,11 @@
     <key>CFBundleIconFile</key>
     <string>AppIcon</string>
 
-    <!-- No LSUIElement here — background behavior is set via setActivationPolicy(.accessory)
-         at runtime. LSUIElement=true would exclude the app from the default browser list. -->
+    <!-- Hide from Dock and cmd+tab. LSUIElement in the plist is more reliable than
+         setActivationPolicy(.accessory) at runtime (no race during launch).
+         LSUIElement apps still appear in System Settings → Default web browser on macOS 13+. -->
+    <key>LSUIElement</key>
+    <true/>
 
     <!-- Declare HTML viewer capability — required to appear in
          System Settings → Desktop & Dock → Default web browser -->
